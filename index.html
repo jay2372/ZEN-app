@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZEN - Sleep App</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Mobile Container for desktop view -->
+  <div class="app-container">
+    
+    <!-- Welcome Intro -->
+    <div id="intro-screen" class="intro-screen">
+      <img src="logo.png" alt="ZEN Logo" class="intro-logo glow">
+      <h2 class="intro-title">Welcome to ZEN</h2>
+      <p class="intro-subtitle">Where you can rest</p>
+    </div>
+
+    <!-- Sleep Mood Overlay -->
+    <div id="mood-overlay" class="overlay hidden">
+      <div class="mood-modal">
+        <h2>How are you feeling?</h2>
+        <p>Select your sleep mood</p>
+        <div class="mood-options">
+          <button class="mood-btn" onclick="selectMood('Calm', this)">😌 Calm</button>
+          <button class="mood-btn" onclick="selectMood('Anxious', this)">😟 Anxious</button>
+          <button class="mood-btn" onclick="selectMood('Exhausted', this)">😫 Exhausted</button>
+        </div>
+        <button class="primary-btn glow hidden" id="confirm-mood-btn" onclick="closeMood()">Continue</button>
+      </div>
+    </div>
+
+    <!-- SCREENS -->
+    
+    <!-- 1. HOME SCREEN -->
+    <main id="screen-home" class="screen active">
+      <header class="home-header">
+        <div class="logo-container">
+          <img src="logo.png" alt="ZEN Logo" class="app-logo">
+          <h1>ZEN</h1>
+        </div>
+        <div class="profile-icon">👤</div>
+      </header>
+
+      <section class="sleep-status card glow">
+        <h3>You slept 6h 20m 😴</h3>
+        <p>Great job! You are close to your 8h goal.</p>
+      </section>
+
+      <section class="quick-actions">
+        <button class="action-btn" onclick="openMood()">
+          <span class="icon">🌙</span>
+          <span>Start Sleep</span>
+        </button>
+        <button class="action-btn" onclick="navTo('sounds')">
+          <span class="icon">🎵</span>
+          <span>Play Sounds</span>
+        </button>
+        <button class="action-btn" onclick="navTo('read')">
+          <span class="icon">📖</span>
+          <span>Read to Me</span>
+        </button>
+      </section>
+
+      <section class="horizontal-sounds">
+        <h3>Quick Sounds</h3>
+        <div class="scroll-container">
+          <div class="sound-chip">Rain 🌧️</div>
+          <div class="sound-chip">Birds 🐦</div>
+          <div class="sound-chip">Night 🌙</div>
+          <div class="sound-chip">Ocean 🌊</div>
+        </div>
+      </section>
+
+      <section class="sleep-tips card">
+        <h3>💡 Tip for tonight</h3>
+        <p>Try to avoid looking at screens 30 minutes before bed to produce more melatonin.</p>
+      </section>
+    </main>
+
+    <!-- 2. SOUNDS SCREEN -->
+    <main id="screen-sounds" class="screen">
+      <header>
+        <h2>Relaxing Sounds</h2>
+      </header>
+      
+      <div class="sounds-grid">
+        <button class="sound-card">
+          <span class="icon">🌧️</span>
+          <span>Rain</span>
+        </button>
+        <button class="sound-card">
+          <span class="icon">🐦</span>
+          <span>Birds</span>
+        </button>
+        <button class="sound-card">
+          <span class="icon">🌊</span>
+          <span>Ocean</span>
+        </button>
+        <button class="sound-card">
+          <span class="icon">📻</span>
+          <span>White Noise</span>
+        </button>
+      </div>
+
+      <div class="controls-section card glow">
+        <div class="volume-control">
+          <label for="volume">Volume</label>
+          <input type="range" id="volume" min="0" max="100" value="50">
+        </div>
+        <div class="timer-control">
+          <h4>Sleep Timer</h4>
+          <div class="timer-options">
+            <button class="timer-btn">10 min</button>
+            <button class="timer-btn active">30 min</button>
+            <button class="timer-btn">Until Asleep</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. STATS SCREEN -->
+    <main id="screen-stats" class="screen">
+      <header>
+        <h2>Sleep Stats</h2>
+      </header>
+
+      <section class="weekly-summary card glow">
+        <h3>Weekly Summary</h3>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="value">6h 45m</span>
+            <span class="label">Average</span>
+          </div>
+          <div class="stat">
+            <span class="value">85%</span>
+            <span class="label">Quality</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="history">
+        <h3>History</h3>
+        <div class="history-card">
+          <span>Tuesday</span>
+          <span>5h 45m</span>
+        </div>
+        <div class="history-card">
+          <span>Monday</span>
+          <span>7h 10m</span>
+        </div>
+      </section>
+
+      <section class="ai-feedback card">
+        <h3>✨ ZEN Insight</h3>
+        <p>"You sleep better when you go to bed before 10pm."</p>
+      </section>
+    </main>
+
+    <!-- 4. READ TO ME SCREEN -->
+    <main id="screen-read" class="screen">
+      <header>
+        <h2>Read to Me</h2>
+      </header>
+
+      <section class="story-selection">
+        <h3>Choose a Story</h3>
+        <div class="story-card active glow">
+          <div class="story-info">
+            <h4>The Whispering Woods</h4>
+            <p>A fantasy journey (Harry Potter vibe)</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-info">
+            <h4>Isle of the Gods</h4>
+            <p>An epic adventure (Percy Jackson vibe)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="player-controls card">
+        <div class="voice-option">
+          <span>Narrator: <strong>Male Voice 🎧</strong></span>
+        </div>
+        <div class="play-actions">
+          <button class="play-btn glow">▶ Play</button>
+        </div>
+        <div class="timer-control">
+          <h4>Sleep Timer</h4>
+          <div class="timer-options">
+            <button class="timer-btn">15m</button>
+            <button class="timer-btn active">30m</button>
+          </div>
+        </div>
+        <div class="bg-sound-toggle">
+          <label>
+            <input type="checkbox" checked> Add soft background sound
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="navTo('home')">
+        <span class="icon">🏠</span>
+        <span class="label">Home</span>
+      </button>
+      <button class="nav-item" onclick="navTo('sounds')">
+        <span class="icon">🎵</span>
+        <span class="label">Sounds</span>
+      </button>
+      <button class="nav-item" onclick="navTo('stats')">
+        <span class="icon">📊</span>
+        <span class="label">Stats</span>
+      </button>
+      <button class="nav-item">
+        <span class="icon">👤</span>
+        <span class="label">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
